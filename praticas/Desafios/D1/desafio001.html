@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafios de JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(to right, #4776E6, #8E54E9);
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-description {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .challenges-container {
+            padding: 20px;
+        }
+        
+        .challenge {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4776E6;
+            transition: transform 0.3s;
+        }
+        
+        .challenge:hover {
+            transform: translateY(-5px);
+        }
+        
+        .challenge h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .challenge-number {
+            background: #4776E6;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .description {
+            margin-bottom: 20px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #8E54E9;
+        }
+        
+        .code-area {
+            width: 100%;
+            min-height: 150px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            resize: vertical;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .code-area:focus {
+            border-color: #4776E6;
+            outline: none;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #4776E6, #8E54E9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #3498db;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .success {
+            border-left-color: #2ecc71;
+            background-color: #eafaf1;
+        }
+        
+        .error {
+            border-left-color: #e74c3c;
+            background-color: #fdedec;
+        }
+        
+        .test-cases {
+            margin-top: 20px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #f1c40f;
+        }
+        
+        .test-cases h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            color: white;
+            background: linear-gradient(to right, #4776E6, #8E54E9);
+        }
+        
+        .hint {
+            background: #fff4e6;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffa94d;
+            display: none;
+        }
+        
+        .hint-btn {
+            background: none;
+            border: none;
+            color: #4776E6;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .challenge {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Desafios de JavaScript</h1>
+            <p class="header-description">Pratique seus conhecimentos resolvendo estes desafios interativos! Escreva seu código e teste para ver se está correto.</p>
+        </header>
+        
+        <div class="challenges-container">
+            <div class="challenge" id="challenge1">
+                <h2><span class="challenge-number">1</span> Calculadora de Média</h2>
+                <div class="description">
+                    <p>Crie uma função que recebe três notas como parâmetros e retorna a média aritmética dessas notas.</p>
+                    <p>Se a média for maior ou igual a 7, retorne "Aprovado", caso contrário, retorne "Reprovado".</p>
+                    <button class="hint-btn" onclick="toggleHint(1)">Dica</button>
+                    <div class="hint" id="hint1">
+                        <p>Dica: Some as três notas e divida por 3 para calcular a média. Use um condicional (if/else) para verificar se a média é maior ou igual a 7.</p>
+                    </div>
+                </div>
+                <textarea class="code-area" placeholder="Escreva sua solução aqui...">function calcularMedia(nota1, nota2, nota3) {
+    // Sua solução aqui
+}</textarea>
+                <button class="btn" onclick="testarDesafio(1)">Testar Solução</button>
+                <div class="result" id="result1"></div>
+                <div class="test-cases">
+                    <h3>Casos de teste:</h3>
+                    <p>calcularMedia(7, 8, 9) → "Aprovado"</p>
+                    <p>calcularMedia(5, 6, 4) → "Reprovado"</p>
+                    <p>calcularMedia(10, 10, 10) → "Aprovado"</p>
+                </div>
+            </div>
+            
+            <div class="challenge" id="challenge2">
+                <h2><span class="challenge-number">2</span> Contador de Vogais</h2>
+                <div class="description">
+                    <p>Crie uma função que recebe uma string e retorna a quantidade de vogais (a, e, i, o, u) presentes nela.</p>
+                    <p>A função deve contar vogais tanto maiúsculas quanto minúsculas.</p>
+                    <button class="hint-btn" onclick="toggleHint(2)">Dica</button>
+                    <div class="hint" id="hint2">
+                        <p>Dica: Converta a string para minúsculas (ou maiúsculas) para facilitar a comparação. Use um loop para percorrer cada caractere e verifique se é uma vogal.</p>
+                    </div>
+                </div>
+                <textarea class="code-area" placeholder="Escreva sua solução aqui...">function contarVogais(texto) {
+    // Sua solução aqui
+}</textarea>
+                <button class="btn" onclick="testarDesafio(2)">Testar Solução</button>
+                <div class="result" id="result2"></div>
+                <div class="test-cases">
+                    <h3>Casos de teste:</h3>
+                    <p>contarVogais("JavaScript") → 3</p>
+                    <p>contarVogais("Curso em Vídeo") → 6</p>
+                    <p>contarVogais("HTML5 e CSS3") → 1</p>
+                </div>
+            </div>
+            
+            <div class="challenge" id="challenge3">
+                <h2><span class="challenge-number">3</span> Verificador de Palíndromo</h2>
+                <div class="description">
+                    <p>Crie uma função que verifica se uma palavra é um palíndromo.</p>
+                    <p>Um palíndromo é uma palavra que é lida da mesma maneira da esquerda para a direita e vice-versa.</p>
+                    <p>Ignore diferenças entre maiúsculas e minúsculas.</p>
+                    <button class="hint-btn" onclick="toggleHint(3)">Dica</button>
+                    <div class="hint" id="hint3">
+                        <p>Dica: Converta a string para minúsculas, depois inverta-a e compare com a original. Você pode usar métodos como split(), reverse() e join().</p>
+                    </div>
+                </div>
+                <textarea class="code-area" placeholder="Escreva sua solução aqui...">function ehPalindromo(palavra) {
+    // Sua solução aqui
+}</textarea>
+                <button class="btn" onclick="testarDesafio(3)">Testar Solução</button>
+                <div class="result" id="result3"></div>
+                <div class="test-cases">
+                    <h3>Casos de teste:</h3>
+                    <p>ehPalindromo("ovo") → true</p>
+                    <p>ehPalindromo("JavaScript") → false</p>
+                    <p>ehPalindromo("Arara") → true</p>
+                </div>
+            </div>
+            
+            <div class="challenge" id="challenge4">
+                <h2><span class="challenge-number">4</span> Calculadora de Fatorial</h2>
+                <div class="description">
+                    <p>Crie uma função que calcula o fatorial de um número.</p>
+                    <p>O fatorial de um número n (representado por n!) é o produto de todos os números inteiros positivos menores ou iguais a n.</p>
+                    <p>Por exemplo: 5! = 5 × 4 × 3 × 2 × 1 = 120</p>
+                    <button class="hint-btn" onclick="toggleHint(4)">Dica</button>
+                    <div class="hint" id="hint4">
+                        <p>Dica: Use um loop para multiplicar todos os números de 1 até n. Lembre-se que o fatorial de 0 é 1.</p>
+                    </div>
+                </div>
+                <textarea class="code-area" placeholder="Escreva sua solução aqui...">function calcularFatorial(numero) {
+    // Sua solução aqui
+}</textarea>
+                <button class="btn" onclick="testarDesafio(4)">Testar Solução</button>
+                <div class="result" id="result4"></div>
+                <div class="test-cases">
+                    <h3>Casos de teste:</h3>
+                    <p>calcularFatorial(5) → 120</p>
+                    <p>calcularFatorial(0) → 1</p>
+                    <p>calcularFatorial(3) → 6</p>
+                </div>
+            </div>
+            
+            <div class="challenge" id="challenge5">
+                <h2><span class="challenge-number">5</span> Conversor de Temperatura</h2>
+                <div class="description">
+                    <p>Crie uma função que converte temperaturas entre Celsius e Fahrenheit.</p>
+                    <p>A função deve receber dois parâmetros: o valor da temperatura e a escala de origem ('C' para Celsius ou 'F' para Fahrenheit).</p>
+                    <p>Retorne a temperatura convertida arredondada para uma casa decimal.</p>
+                    <p>Fórmulas: C = (F - 32) * 5/9 | F = (C * 9/5) + 32</p>
+                    <button class="hint-btn" onclick="toggleHint(5)">Dica</button>
+                    <div class="hint" id="hint5">
+                        <p>Dica: Use condicionais para verificar a escala de origem. Aplique a fórmula correspondente e use o método toFixed(1) para arredondar o resultado.</p>
+                    </div>
+                </div>
+                <textarea class="code-area" placeholder="Escreva sua solução aqui...">function converterTemperatura(valor, escala) {
+    // Sua solução aqui
+}</textarea>
+                <button class="btn" onclick="testarDesafio(5)">Testar Solução</button>
+                <div class="result" id="result5"></div>
+                <div class="test-cases">
+                    <h3>Casos de teste:</h3>
+                    <p>converterTemperatura(0, 'C') → 32.0</p>
+                    <p>converterTemperatura(32, 'F') → 0.0</p>
+                    <p>converterTemperatura(100, 'C') → 212.0</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Desafios criados para praticar JavaScript - Continue estudando e praticando!</p>
+        </footer>
+    </div>
+
+    <script>
+        function testarDesafio(numero) {
+            const codeArea = document.querySelector(`#challenge${numero} .code-area`);
+            const resultDiv = document.querySelector(`#result${numero}`);
+            
+            try {
+                // Adicionar a função ao contexto de execução
+                eval(codeArea.value);
+                
+                let resultados = [];
+                let sucesso = true;
+                
+                // Testar com casos específicos para cada desafio
+                switch(numero) {
+                    case 1:
+                        resultados.push(testarFunção(calcularMedia, [
+                            {args: [7, 8, 9], expected: "Aprovado"},
+                            {args: [5, 6, 4], expected: "Reprovado"},
+                            {args: [10, 10, 10], expected: "Aprovado"}
+                        ]));
+                        break;
+                    case 2:
+                        resultados.push(testarFunção(contarVogais, [
+                            {args: ["JavaScript"], expected: 3},
+                            {args: ["Curso em Vídeo"], expected: 6},
+                            {args: ["HTML5 e CSS3"], expected: 1}
+                        ]));
+                        break;
+                    case 3:
+                        resultados.push(testarFunção(ehPalindromo, [
+                            {args: ["ovo"], expected: true},
+                            {args: ["JavaScript"], expected: false},
+                            {args: ["Arara"], expected: true}
+                        ]));
+                        break;
+                    case 4:
+                        resultados.push(testarFunção(calcularFatorial, [
+                            {args: [5], expected: 120},
+                            {args: [0], expected: 1},
+                            {args: [3], expected: 6}
+                        ]));
+                        break;
+                    case 5:
+                        resultados.push(testarFunção(converterTemperatura, [
+                            {args: [0, 'C'], expected: 32.0},
+                            {args: [32, 'F'], expected: 0.0},
+                            {args: [100, 'C'], expected: 212.0}
+                        ]));
+                        break;
+                }
+                
+                // Verificar se todos os testes passaram
+                sucesso = resultados.every(result => result.passed);
+                
+                // Exibir resultados
+                let html = "<strong>Resultado dos testes:</strong><br>";
+                resultados.forEach((result, index) => {
+                    html += `Teste ${index + 1}: ${result.passed ? "✅" : "❌"}<br>`;
+                    if (!result.passed) {
+                        html += `Esperado: ${JSON.stringify(result.expected)}, Obtido: ${JSON.stringify(result.actual)}<br>`;
+                    }
+                });
+                
+                if (sucesso) {
+                    html += "<br><strong>🎉 Parabéns! Todos os testes passaram!</strong>";
+                } else {
+                    html += "<br><strong>💡 Dica: Reveja a lógica do seu código e tente novamente.</strong>";
+                }
+                
+                resultDiv.innerHTML = html;
+                resultDiv.className = sucesso ? "result success" : "result error";
+                resultDiv.style.display = "block";
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<strong>Erro:</strong> ${error.message}`;
+                resultDiv.className = "result error";
+                resultDiv.style.display = "block";
+            }
+        }
+        
+        function testarFunção(funcao, testes) {
+            for (let teste of testes) {
+                try {
+                    const resultado = funcao(...teste.args);
+                    
+                    // Comparação flexível para números com ponto flutuante
+                    if (typeof resultado === 'number' && typeof teste.expected === 'number') {
+                        if (Math.abs(resultado - teste.expected) > 0.1) {
+                            return {
+                                passed: false,
+                                expected: teste.expected,
+                                actual: resultado
+                            };
+                        }
+                    } else if (JSON.stringify(resultado) !== JSON.stringify(teste.expected)) {
+                        return {
+                            passed: false,
+                            expected: teste.expected,
+                            actual: resultado
+                        };
+                    }
+                } catch (e) {
+                    return {
+                        passed: false,
+                        expected: teste.expected,
+                        actual: e.message
+                    };
+                }
+            }
+            
+            return { passed: true };
+        }
+        
+        function toggleHint(numero) {
+            const hint = document.getElementById(`hint${numero}`);
+            hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>

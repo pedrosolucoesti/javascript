@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prática Desafio 001</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            border: 0;
+            outline: none;
+            text-decoration: none;
+        }
+
+        body {
+            background-color: darkslateblue;
+        }
+
+        .header {
+            background-color: rgb(53, 45, 102);
+            width: 100vw;
+            height: 10vh;
+        }
+
+        .header > h1,h2 {
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 87vh;
+        }
+
+        .input-box {
+            width: 25vw;
+            height: 35vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+
+        .input-box > h3 {
+            margin: 10px;
+        }
+
+        .notas {
+            margin: 5px;
+            width: 80%;
+            height: 3vh;
+            border: 1px solid black;
+            padding: 5px;
+            color: black;
+        }
+
+        #res {
+            margin: 5px;
+            width: 50%;
+            height: 3vh;
+            border: 1px solid black;
+            padding: 5px;
+            color: black;
+        }
+
+        .input-box > input::placeholder {
+            color: black;
+        }
+
+        .input-box > button {
+            margin: 5px;
+            padding: 5px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+
+        div {
+            text-align: center;
+            font-size: 15px;
+            width: 70%;
+            height: 4vh;
+        }
+        
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Calculador de Médias</h1>
+        <h2>Dev FrontEnd Pedro</h2>
+    </header>
+
+    <main class="container">
+
+        <div class="input-box">
+            <h3>Informe as notas:</h3>
+            <input  class="notas" type="number" id="nota1" placeholder="1a° Unidade" min="0.0" max="11.00">
+            <input  class="notas" type="number" id="nota2" placeholder="2a° Unidade" min="0.0" max="11.00">
+            <input  class="notas" type="number" id="nota3" placeholder="3a° Unidade" min="0.0" max="11.00">
+
+            <button type="submit" onclick="calcular()">Calcular</button>
+            <div id="res">Resultado:</div>
+
+        </div>
+        
+    </main>
+
+    <script>
+
+        function calcular() {
+
+            var nota1 = Number(document.getElementById('nota1').value);
+            var nota2 = Number(document.getElementById('nota2').value);
+            var nota3 = Number(document.getElementById('nota3').value);
+
+            var media = (nota1 + nota2 + nota3);
+
+            var res = document.getElementById('res')
+
+            if (media >= 5) {
+                res.style.backgroundColor = '#008000'
+                res.style.color = 'black'
+                res.innerText = `APROVADO!!! Nota: ${media}`
+            } else {
+                res.style.backgroundColor = 'red'
+                res.style.color = 'white'
+                res.innerText = `REPROVADO!!! Nota: ${media}`
+            }
+
+        }
+    </script>
+
+</body>
+</html>
