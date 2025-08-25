@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratica JS 003 - Verificador de Notas</title>
+</head>
+<body>
+    <header>
+        <h1>Pratica JS - Verificador de Notas</h1>
+    </header>
+    <main>
+
+        <label for="media-escola">
+        <input type="number" id="media-escola" placeholder="Média: ">
+        </label>
+        <br>
+        <br>
+        <label for="notas">
+            <input type="number" id="nota1" placeholder="Nota 1: ">
+            <input type="number" id="nota2" placeholder="Nota 2: ">
+            <input type="number" id="nota3" placeholder="Nota 3: ">
+        </label>
+        <br>
+        <br>
+        <div id="res"></div>
+        <button id="verificar" onclick="verificar()">Verificar</button>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -9,6 +9,13 @@
     list-style: none;
 }
 
+
+
+@keyframes slide-right {
+    from { left: 0; }
+    to { left: 100%; }
+}
+
 html, body {
     width: 100%;
     height: 100vh;
@@ -22,6 +29,8 @@ html, body {
     --gradient-bg: linear-gradient(to right, #c5bfd3, #750F5D);
 }
 
+
+
 .header {
     width: 100vw;
     height: 10vh;
@@ -30,6 +39,9 @@ html, body {
     align-items: center;
     color: #fff;
     background-color: #1E1A27;
+    animation-name: 'slide-right';
+    from { left: 0; } /* Ponto de partida */
+    to { left: 100%; } /* Ponto de chegada */
 }
 
 .header > h1 {
@@ -86,7 +98,7 @@ html, body {
 
 .login-box > h1 {
     margin: 30px 0;
-    color: var(--color-text);
+    color: white;
 }
 
 .input-box {
@@ -149,6 +161,10 @@ html, body {
     cursor: pointer;
 }
 
+.login-box > button > a {
+    color: white;
+}
+
 .register-box {
     margin-top: 120px;
 }
@@ -177,5 +193,7 @@ footer {
 }
 
 #darkbutton {
+    background-color: black;
+    color: white;
     padding: 3px;
 }

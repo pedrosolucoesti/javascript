@@ -1,4 +1,4 @@
-var temaescuroativo = false;
+var temaescuroativo = true;
 
 function trocartema() {
     var escuro = document.getElementById('darkbutton');
@@ -19,4 +19,9 @@ function trocartema() {
     }
 
     temaescuroativo = !temaescuroativo;
+}
+
+function transition() {
+    var header = document.header;
+    header.classList.add('transition-load');
 }

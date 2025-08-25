@@ -1,0 +1,68 @@
+@charset "UTF-8";
+                   
+* {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    text-decoration: none;
+}
+
+body {
+    background-color: rgb(102, 102, 204);
+    font: normal 15pt Arial;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+header {
+    color: white;
+    text-align: center;
+}
+
+header > h1 {
+    padding: 15px 10px;
+}
+
+section {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    width: 600px;
+    height: 315px;
+    margin: auto;
+    box-shadow: 5px 5px 10px black;
+}
+
+p > input {
+    border: 1px solid black;
+    border-radius: 3px;
+    width: 200px;
+    margin: 5px 0;
+    padding: 2px 5px;
+}
+
+div > button {
+    width: 100px;
+    height: 35px;
+    background-color: gray;
+    border-radius: 10px;
+    margin: 10px 0px;
+    cursor: pointer;
+}
+
+#res {
+    margin: 5px 0px;
+}
+
+footer {
+    margin: 20px;
+    color: white;
+    text-align: center;
+    font-style: italic;
+}
+
+footer > p {
+    font-size: 23px;
+}

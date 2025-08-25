@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login-style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projeto FrontEnd Pedro</title>
 </head>
 <body>
-    <header class="header">
+    <header class="header" onload="transition()">
         <h1>Dev Pedro</h1>
         <nav class="navigation">
 
@@ -16,7 +16,6 @@
             <a href="about-me.html">Sobre Mim</a>
 
         </nav>
-        <button id="darkbutton" onclick="trocartema()">Tema Escuro</button>
     </header>
 
     <main class="container">
@@ -40,11 +39,11 @@
 
             </div>
 
-            <button type="submit">ACESSAR</button>
+            <button type="submit"><a href="paginas/page-portfolio.html">ACESSAR</a></button>
             
             <div class="register-box">
                 <label>Não tem uma conta?</label>
-                <a href="register.html">Cadastre-se</a>
+                <a href="paginas/register.html">Cadastre-se</a>
             </div>
 
         </div>
@@ -54,6 +53,6 @@
         </footer>
 
     </main>
-    <script src="script.js"></script>
+    <script src="login-script.js"></script>
 </body>
 </html>
