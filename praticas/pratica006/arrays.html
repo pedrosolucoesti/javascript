@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratica 006 - Arrays JS</title>
+    <style>
+
+        @charset "UTF-8";
+                           
+        * {
+            padding: 0;
+            margin: 0;
+            border: 0;
+            outline: none;
+            text-decoration: none;
+        }
+        
+        body {
+            background-color: #00071d;
+            width: 100vw;
+            height: 300px;
+        }
+        
+        header {
+            display: flex;
+            width: 100vw;
+            height: 10vh;
+            align-items: center;
+            justify-content: center;
+            background-color: #000f42;
+            box-shadow: 2px 2px 10px white;
+        }
+
+        header > h1 {
+            color: white;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 500px;
+        }
+
+        section {
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(0, 0, 0, 0.459);
+            color: white;
+            width: 600px;
+            height: 400px;
+            border: 2px solid #001558;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input {
+            border-radius: 3px;
+            margin: 5px 0px;
+            border: 1px solid black;
+            padding: 3px 6px;
+            background-color: rgb(0, 112, 112);
+            color: white;
+        }
+
+        input::placeholder {
+            color: white;
+        }
+
+        button {
+            margin: 30px auto;
+            width: 100px;
+            height: 35px;
+            border: 1px solid #111559;
+            border-radius: 5px;
+            background-color: #0a0f42ab;
+            color: white;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: rgba(0, 255, 255, 0.445);
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Praticando sobre arrays</h1>
+    </header>
+    <main>
+        <section>
+            <label>
+                Fruta 1:
+                <input type="text" id="input-1" placeholder="Digite a fruta 1: ">
+            </label>
+            <label>
+                Fruta 2:
+                <input type="text" id="input-2" placeholder="Digite a fruta 2: ">
+            </label>
+            <label>
+                Fruta 3:
+                <input type="text" id="input-3" placeholder="Digite a fruta 3: ">
+            </label>
+            <label>
+                Fruta 4:
+                <input type="text" id="input-4" placeholder="Digite a fruta 4: ">
+            </label>
+            <label>
+                Fruta 5:
+                <input type="text" id="input-5" placeholder="Digite a fruta 5: ">
+            </label>
+            <button type="submit" onclick="frutas()">Enviar Frutas</button>
+            <div id="res"></div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
