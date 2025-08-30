@@ -1,0 +1,91 @@
+@charset "UTF-8";
+                   
+* {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    text-decoration: none;
+}
+
+body {
+    width: 100vw;
+    height: 250vh;
+    background-color: #262333;
+    background-image: url(imagens/main-background.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    backdrop-filter: blur(12px);
+}
+
+.header {
+    width: 100vw;
+    height: 80px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #262333af;
+    border-bottom: 1.5px solid #241653;
+    transition: 0.5s linear;    
+}
+
+.header:hover {
+    box-shadow: 1px 1px 5px white;
+    transition: 0.5s linear;
+}
+
+.header > input {
+    border: 1px solid #241653;
+    border-radius: 20px;
+    box-shadow: 0px 1px 10px rgba(255, 255, 255, 0.37);
+    background-color: rgba(0, 0, 0, 0.274);
+    width: 260px;
+    height: 25px;
+    color: #6945fa;
+    font: normal 14px Arial;
+    padding: 4px 15px;
+    transition: 0.6s linear;
+}
+
+.header > input:focus {
+    width: 310px;
+    transition: 0.6s linear;
+    box-shadow: 0px 1px 10px rgba(255, 255, 255, 0.815);
+}
+
+.header > input::placeholder {
+    color: #6945FA;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 250px;
+}
+
+.navigation > a {
+    color: #6945FA;
+    font: normal 16px Arial;
+    transition: 0.5s linear;
+}
+
+.navigation > a:hover {
+    font-size: 17px;
+    color: #7c5ef7;
+    transition: 0.5s linear;
+    border: 1px solid white;
+    border-radius: 20px;
+    padding: 5px;
+}
+
+.sign-client {
+    display: flex;
+    justify-content: space-between;
+    width: 130px;
+}
+
+.sign-client > a {
+    color: #6945FA;
+    font: normal 15px Arial;
+}
