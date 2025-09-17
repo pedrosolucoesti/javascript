@@ -1,0 +1,62 @@
+@charset "UTF-8";
+* {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    text-decoration: none;
+    font-family: Roboto;
+}
+
+body {
+    background: linear-gradient(130deg, black, rgb(0, 33, 94));
+    height: 200vh;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 0 25px;
+    height: 70px;
+    border-bottom: 1px solid #5a0096;
+    border-radius: 10px;
+    box-shadow: 2px 0px 10px rgba(255, 255, 255, 0.200);
+}
+
+.logo-header {
+    border-left: 1px solid #5a0096;
+    border-right: 1px solid white;
+    border-top: 1px solid #5a0096;
+    border-bottom: 1px solid white;
+    border-radius: 20px;
+    padding: 8px 10px;
+}
+
+.logo-header > p {
+    font-weight: bold;
+    color: white;
+    font-size: 15px;
+}
+
+.input-container {
+    display: flex;
+    border-top: 1px solid #5a0096;
+    border-bottom: 1px solid white;
+    border-radius: 20px;
+    width: 400px;
+    padding: 8px 10px;
+    background-color: rgba(255, 255, 255, 0.100);
+}
+
+.input-container > input {
+    width: 100%;
+    background-color: transparent;
+    color: white;
+    padding: 2px 5px;
+}
+
+.input-container > input::placeholder {
+    color: white;
+}
