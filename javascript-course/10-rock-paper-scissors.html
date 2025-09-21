@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <script src="scripts/10-rock-paper-scissors.js"></script>
+    <link rel="stylesheet" href="styles/10-rock-paper-scissors.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock - Paper - Scissors</title>
+  </head>
+  <body>
+    <div class="gameplay">
+      <p class="title">Rock Paper Scissors</p>
+      <button
+        onclick="
+            playGame('rock')
+        "
+        class="move-button"
+      >
+        <img src="img-game/rock-emoji.png" alt="" class="move-icon" />
+      </button>
+      <button
+        onclick="
+            playGame('paper')
+        "
+        class="move-button"
+      >
+        <img src="img-game/paper-emoji.png" alt="" class="move-icon" />
+      </button>
+      <button
+        onclick="
+            playGame('scissors')
+        "
+        class="move-button"
+      >
+        <img src="img-game/scissors-emoji.png" alt="" class="move-icon" />
+      </button>
+    </div>
+
+    <div class="score">
+      <p class="res"></p>
+      <p class="res-picked">
+        You
+        <img class="move-icon" src="img-game/scissors-emoji.png" alt="" />
+        Computer
+        <img class="move-icon" src="img-game/paper-emoji.png" alt="" />
+      </p>
+      <p class="res-store">Wins: 0, Losses: 0, Ties: 0</p>
+    </div>
+
+    <button class="reset-button" onclick="resetScore()">Reset Score</button>
+  </body>
+</html>

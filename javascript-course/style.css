@@ -1,0 +1,81 @@
+@charset "UTF-8";
+
+* {
+    box-sizing: border-box;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: rgb(1, 0, 10);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.youtube {
+    padding: 10px;
+    color: white;
+}
+
+.youtube > p {
+    font-size: 17px;
+    margin: 10px 5px;
+}
+
+.youtube > button {
+    padding: 10px;
+    border-radius: 20px;
+    background-color: red;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.game {
+    padding: 10px;
+    color: white;
+}
+
+.game > a {
+    color: darkorange;
+}
+
+.amazon {
+    padding: 10px;
+    color: white;
+    word-spacing: 5px;
+}
+
+.amazon > p {
+    margin: 10px 0px;
+}
+
+.input-box > input {
+    padding: 3px 5px;
+    border-radius: 2px;
+    color: black;
+}
+
+.input-box > input::placeholder {
+    color: black;
+}
+
+.input-box > button {
+    padding: 3px 5px;
+    border-radius: 2px;
+    background-color: #FEBD69;
+    color: #333333;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.res {
+    margin: 15px 0px;
+}

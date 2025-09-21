@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <link rel="stylesheet" href="styles/pratica-todolist-style.css" />
+    <script src="scripts/11-todo-list.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="title">Cadastro</h1>
+      <div class="input-box">
+        <div class="name-input-box">
+          <input class="NameOne" type="text" placeholder="Digite seu nome: " required />
+          <input class="NameTwo" type="text" placeholder="Sobrenome: " required />
+        </div>
+        <div class="password-input-box">
+          <input class="Password" type="password" placeholder="Digite sua senha: " required />
+          <input class="ConfirmPassword" type="password" placeholder="Confirme sua senha: " required />
+        </div>
+        <div class="email-input-box">
+          <input class="email"
+            type="email"
+            name="email"
+            id="inputEmail"
+            placeholder="Digite seu email: "
+            required
+          />
+          <div class="date-year">
+            <p>Data de Nascimento:</p>
+            <input class="dateYear" type="date" name="date-user" id="inputDate" required />
+          </div>
+        </div>
+
+        <div class="button-cad">
+          <button onclick="cadastrar()" class="button" type="submit">Cadastrar</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

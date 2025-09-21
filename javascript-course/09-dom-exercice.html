@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="youtube">
+        <p>Youtube Subscribe Button</p>
+        <button class="button-subscribe" onclick="clicksub()">Subscribe</button>
+      </div>
+      <div class="game">
+        <p>Rock Paper Scissors</p>
+        <br />
+        <a href="08-rock-paper-scissors.html" target="_blank" rel="external"
+          >Click Here</a
+        >
+      </div>
+      <div class="amazon">
+        <p>Amazon Shipping Calculator</p>
+        <p>Ordes under $40 = +$10 shipping</p>
+        <p>Ordes over $40 = FREE shipping</p>
+        <div class="input-box">
+          <input type="number" placeholder="Cost of order" class="input" />
+          <button onclick="calculate()">Calculate</button>
+          <p class="res"></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

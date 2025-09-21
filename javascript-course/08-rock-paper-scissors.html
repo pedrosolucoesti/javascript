@@ -34,12 +34,16 @@
 
     <script>
       function resetScore() {
-        scorePlay.Win = 0;
-        scorePlay.Lose = 0;
-        scorePlay.Tie = 0;
+        scorePlay.Wins = 0;
+        scorePlay.Loses = 0;
+        scorePlay.Ties = 0;
+
+        localStorage.removeItem("scorePlay");
+
+        alert("Score Reseted With Sucess!");
       }
 
-      let scorePlay = {
+      let scorePlay = JSON.parse(localStorage.getItem("scorePlay")) || {
         Wins: 0,
         Loses: 0,
         Ties: 0,
@@ -85,9 +89,11 @@
           }
         }
 
+        localStorage.setItem("scorePlay", JSON.stringify(scorePlay));
+
         alert(
           `You picked ${playerMove}. Computer picked ${computerMove}. ${result}.
-          Score: Win: ${scorePlay.Win} - Lose ${scorePlay.Lose} - Tie ${scorePlay.Tie}`
+          Score: Win: ${scorePlay.Wins} - Lose ${scorePlay.Loses} - Tie ${scorePlay.Ties}`
         );
       }
 
