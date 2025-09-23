@@ -1,32 +1,28 @@
-function cadastrar() {
-  const firstName = document.querySelector(".NameOne").value;
+const myItem = ['make dinner', 'wash dishes'];
 
-  const secondName = document.querySelector(".NameTwo").value;
+let myItemHTML = '';
 
-  const password = document.querySelector(".Password").value;
+function renderTodos() {
+  for (let i = 0; i < myItem.length; i++) {
+    const item = myItem[i];
+    const html = `<p>${item}</p>`;
+    myItemHTML += html;
+  }
 
-  const confirmPassword = document.querySelector(".ConfirmPassword").value;
+  document.querySelector('.js-myarray-list')
+  .innerHTML = myItemHTML;
+}
 
-  const email = document.querySelector(".email").value;
+renderTodos()
 
-  const dateYear = document.querySelector(".dateYear").value;
+function addTodo() {
+  const inputElement = document.querySelector('.input-name');
+  const name = inputElement.value;
 
-  const Button = document.querySelector(".button-cad");
+  myItem.push(name);
+  renderTodos
+  console.log(myArray);
 
-  console.log(dateYear);
+  inputElement.value = '';
 
-  let User = [
-    (nome = {
-      primeiroNome: firstName,
-      segundoNome: secondName,
-    }),
-    (senha = {
-      senha: password,
-      confirmSenha: confirmPassword,
-    }),
-    (email = {
-      email: email,
-    }),
-    (dataNasc = {}),
-  ];
 }
